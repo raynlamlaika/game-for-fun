@@ -81,6 +81,120 @@ level; those changes are reset when a level is started again.
 | `game/game_state.py` | Defines the menu, playing, paused, level-complete, and game-over states |
 | `assets/` | Optional images used by the game |
 
+## Python code walkthrough for beginners
+
+### Where Python starts
+
+`main.py` is the entry point. When you run `python main.py`, Python reaches
+this check:
+
+```python
+if __name__ == "__main__":
+    main()
+```
+
+`main()` creates a `BombermanGame` object and calls its `run()` method. The
+main class is in `game/game.py`. An `import` at the top of a file makes code
+from another file available. For example, `game.py` imports `Player` so it
+can create the player when a level starts.
+
+### Classes, objects, and `self`
+
+A class describes an object and the data and actions it has. `Player` in
+`game/player.py` is a class. The line `self.player = Player(...)` in
+`game/game.py` creates a player object.
+
+Inside a method, `self` means “this particular object.” The player's position
+is stored as `self.x` and `self.y`, so each player object has its own
+coordinates. A method is a function that belongs to a class. For example,
+`self.player.update(...)` asks the current player object to handle movement
+for this frame.
+
+### Variables and common containers
+
+The game uses a few common Python containers:
+
+- A **list** keeps an ordered group of items. `self.enemies` is a list of
+  enemies. The game loops through it to update and draw each one.
+- A **list of lists** stores the map grid. In `map_manager.py`,
+  `self.tiles[y][x]` means column `x` of row `y`.
+- A **set** stores distinct values. The player's `escaped_bombs` set remembers
+  bombs the player has stepped off, so the player can move away from a newly
+  placed bomb.
+- A **dictionary** stores values by key. `self.explosions` maps each tile in a
+  blast to the time left for that flame.
+- `TileType` and `GameState` are **enums**: named choices such as
+  `TileType.SOLID_WALL` and `GameState.PAUSED`.
+
+### The game loop: input, update, draw
+
+`BombermanGame.run()` repeats while `self.running` is true. Each pass is one
+frame. It reads input events, updates the game if it is playing, and renders
+the current screen. `pygame` handles the window, keyboard events, rectangles,
+images, and drawing.
+
+The loop measures `dt`, the number of seconds since the previous frame. Moving
+by `speed * dt` keeps movement consistent when the frame rate changes. The
+game caps unusually large `dt` values so a computer pause does not make the
+player jump a long distance.
+
+### Following one movement update
+
+The player movement code is `Player.update()` in `game/player.py`:
+
+1. It checks which movement keys are held and turns them into `dx` and `dy`
+   values. Left or up is negative; right or down is positive.
+2. It multiplies the direction by the player's speed and `dt` to get the
+   distance for this frame.
+3. It temporarily moves the player and builds a `pygame.Rect` around the
+   player. Rectangles make collision checks easier.
+4. `game_map.solid_at_world(rect)` checks whether that rectangle overlaps a
+   wall. If it does, the code restores the old coordinate.
+
+The player's position uses pixels. The map uses tile coordinates. Methods
+such as `world_to_tile()` and `tile_center()` in `MapManager` convert between
+them.
+
+### How a level is made
+
+`BombermanGame._start_level()` in `game/game.py` starts a level. It asks the
+`MapManager` to generate a grid, places the player near the upper left, creates
+enemies, clears the bomb manager, and changes the state to `PLAYING`.
+
+In `MapManager.generate()`, a nested loop visits every row and column. The
+coordinates `x` and `y` decide whether a tile is a border wall, an inside
+wall, or open floor. `random.Random(seed)` makes the layout repeatable for
+the same level. A seed is the starting value for a random number generator.
+
+### Bombs and explosions
+
+`BombManager` in `game/bomb.py` owns a list of bombs. Each bomb has a tile, a
+fuse timer, and a blast range. During an update, the manager subtracts `dt`
+from each fuse. When a fuse reaches zero, `_blast_cells()` checks tiles in
+the four directions. A solid wall stops the blast. A destructible wall is
+removed and stops that direction's blast. If a blast hits another bomb, that
+bomb is queued to explode too; this is a chain reaction.
+
+### Game states
+
+`GameState` in `game/game_state.py` names the screens the game can be in:
+`MAIN_MENU`, `PLAYING`, `PAUSED`, `LEVEL_COMPLETED`, and `GAME_OVER`. The main
+loop updates the player, bombs, and enemies only while the state is
+`PLAYING`. Input handling changes the state when the player starts, pauses,
+clears a level, or loses.
+
+### Trace an action through the code
+
+To follow bomb placement, start at keyboard handling in
+`BombermanGame._events()` in `game/game.py`. Pressing Space calls
+`_place_bomb()`, which asks `BombManager.place()` to add a bomb. The main loop
+then calls `BombManager.update()` each frame until that bomb explodes.
+
+When changing something, find the class or method named here, read it and
+the code that calls it, then make one small change at a time. Assets are
+optional: if an image is missing, `AssetManager` builds a colored placeholder,
+so you can still run and study the game.
+
 ## Configuration
 
 Change the shared values in `settings.py`:
