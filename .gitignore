@@ -2,7 +2,7 @@
 __pycache__/
 *.py[cod]
 
-# Local pictures and downloaded image files. Keep the game's bundled art.
+# Local images and downloaded picture files
 *.png
 *.jpg
 *.jpeg
@@ -12,8 +12,11 @@ __pycache__/
 *.tif
 *.tiff
 *.ico
-!assets/**
-!assets/**/*
+*.svg
+*.avif
+*.heic
+*.heif
+*.jfif
 
 # Local data, saves, and generated output
 data/
@@ -26,4 +29,3 @@ output/
 *.dat
 *.bin
 *.log
-
