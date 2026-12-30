@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local pictures and downloaded image files. Keep the game's bundled art.
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.webp
+*.tif
+*.tiff
+*.ico
+!assets/**
+!assets/**/*
+
+# Local data, saves, and generated output
+data/
+saves/
+output/
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+*.dat
+*.bin
+*.log
+
