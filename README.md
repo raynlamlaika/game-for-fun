@@ -55,6 +55,34 @@ open tiles and change direction when blocked or after a short interval. Yellow
 enemies sometimes choose a direction that moves them closer to the player.
 Enemies get faster as levels increase.
 
+## Screenshots and level structure
+
+The game opens at the main menu. Press Enter or Space to start a run.
+
+![Bomberman main menu](docs/screenshots/main-menu.png)
+
+During a level, the maze fills the main area and the panel below shows score,
+level, remaining enemies, time, and lives. Move through the maze, place bombs,
+and avoid enemies and explosions.
+
+![Level one gameplay with player, enemies, maze, and HUD](docs/screenshots/level-one-gameplay.png)
+
+This annotated map explains the solid walls, breakable walls, open paths, and
+spawn positions. The outer border and fixed interior blocks form the maze;
+breakable blocks can be cleared with bombs. The top spawn lane stays clear.
+Defeat every enemy to advance. Later levels add enemies and breakable walls,
+and the layout is repeatable for each level number.
+
+![Annotated level map and level progression](docs/screenshots/level-structure.png)
+
+Press Escape during play to pause. Clearing the last enemy opens the level
+complete screen; press Enter or Space to continue. Losing all lives opens the
+game over screen.
+
+| Paused | Level cleared | Game over |
+| --- | --- | --- |
+| ![Pause screen](docs/screenshots/pause-screen.png) | ![Level cleared screen](docs/screenshots/level-cleared.png) | ![Game over screen](docs/screenshots/game-over.png) |
+
 ## Controls
 
 | Input | Action |
