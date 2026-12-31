@@ -1,0 +1,31 @@
+{
+  "player": {
+    "name": "Orange Ant",
+    "sprites": {
+      "idle": "assets/player/player_idle.png",
+      "up": "assets/player/player_up.png",
+      "down": "assets/player/player_down.png",
+      "left": "assets/player/player_left.png",
+      "right": "assets/player/player_right.png",
+      "dead": "assets/player/player_dead.png"
+    }
+  },
+  "enemies": [
+    { "id": "slime",       "sprite": "assets/enemies/enemy_slime.png",       "legacy_name": "enemy_red.png (red recolor)", "idea": "slow, wanders randomly" },
+    { "id": "slime2",      "sprite": "assets/enemies/enemy_slime2.png",      "legacy_name": null,                           "idea": "small, a bit faster" },
+    { "id": "caterpillar", "sprite": "assets/enemies/enemy_caterpillar.png", "legacy_name": "enemy_green.png",              "idea": "walks straight until it hits a wall" },
+    { "id": "bee",         "sprite": "assets/enemies/enemy_bee.png",         "legacy_name": "enemy_yellow.png",             "idea": "flies, chases the player" },
+    { "id": "beetle",      "sprite": "assets/enemies/enemy_beetle.png",      "legacy_name": "enemy_blue.png",               "idea": "tough, takes 2 explosions" }
+  ],
+  "level_enemies_suggestion": {
+    "level_1": { "slime": 3 },
+    "level_2": { "slime": 2, "slime2": 2, "caterpillar": 1 },
+    "level_3": { "slime2": 2, "caterpillar": 3, "bee": 1 },
+    "level_4": { "caterpillar": 2, "bee": 3, "beetle": 1 },
+    "level_5": { "slime": 2, "slime2": 2, "caterpillar": 2, "bee": 2, "beetle": 2 }
+  },
+  "covers": {
+    "start": "assets/ui/cover_start.png",
+    "game_over_player_killed": "assets/ui/cover_game_over.png"
+  }
+}

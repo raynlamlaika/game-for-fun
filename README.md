@@ -6,19 +6,36 @@ defeat every enemy before time runs out.
 
 ## Run the game
 
-From the project directory, create a virtual environment and install the
-dependency:
+You need Python 3.10 or newer. Install Python from [python.org](https://www.python.org/downloads/)
+if it is not already installed. On Windows, enable **Add Python to PATH** in
+the installer. Then open a terminal in the folder containing this README and
+copy the command for your system. It creates a private `.venv` folder, installs
+the game dependency from `requirements.txt`, and starts the game. Run it again
+later to update dependencies and play.
+
+### Windows (PowerShell)
+
+```powershell
+if (-not (Test-Path .venv)) { py -3 -m venv .venv }
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
+```
+
+If `py` is not recognized, install Python from python.org with **Add Python to
+PATH** enabled, then reopen PowerShell and try again.
+
+### Linux (Terminal)
 
 ```bash
-python3 -m venv .venv
+if [ ! -d .venv ]; then python3 -m venv .venv; fi
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python main.py
 ```
 
-On Debian or Ubuntu, install the `python3-venv` package if creating the virtual
-environment fails. You can also activate the environment with
-`source .venv/bin/activate` and then run `python -m pip install -r
-requirements.txt` and `python main.py`.
+On Debian or Ubuntu, if creating the virtual environment reports that `venv`
+is missing, run `sudo apt install python3-venv` once, then copy the Linux
+commands again. Other Linux distributions may package the venv support
+separately.
 
 ## How to play
 

@@ -1,22 +1,7 @@
 .venv/
 __pycache__/
+game_assets/
 *.py[cod]
-
-# Local images and downloaded picture files
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.bmp
-*.webp
-*.tif
-*.tiff
-*.ico
-*.svg
-*.avif
-*.heic
-*.heif
-*.jfif
 
 # Local data, saves, and generated output
 data/
