@@ -34,7 +34,8 @@ ASSET_FILES = {
     "bomb_icon": ("ui", "bomb_icon.png"),
     "game_logo": ("ui", "game_logo.png"),
     "background": ("ui", "background.png"),
-    "game_over_photo": ("ui", "game_over_photo.png"),
+    "cover_start": ("ui", "cover_start.png"),
+    "cover_game_over": ("ui", "cover_game_over.png"),
 }
 
 

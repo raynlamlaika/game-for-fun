@@ -192,10 +192,17 @@ class BombermanGame:
         self.screen.fill(COLORS["background"])
         if self.state is GameState.MAIN_MENU:
             self.screen.blit(
-                self.assets.image("background", (SCREEN_WIDTH, SCREEN_HEIGHT)),
+                self.assets.image("cover_start", (SCREEN_WIDTH, SCREEN_HEIGHT)),
                 (0, 0),
             )
-            self._overlay("BOMBERMAN", "Press ENTER to start    |    ESC to quit")
+            self.hud.render_resize_buttons(self.screen)
+            return
+
+        if self.state is GameState.GAME_OVER:
+            self.screen.blit(
+                self.assets.image("cover_game_over", (SCREEN_WIDTH, SCREEN_HEIGHT)),
+                (0, 0),
+            )
             self.hud.render_resize_buttons(self.screen)
             return
 
@@ -221,16 +228,12 @@ class BombermanGame:
         overlays = {
             GameState.PAUSED: ("PAUSED", "ESC / ENTER to resume    •    R to restart"),
             GameState.LEVEL_COMPLETED: ("LEVEL CLEARED!", "Press ENTER for the next level"),
-            GameState.GAME_OVER: ("GAME OVER", f"Final score: {self.score}    •    ENTER to restart"),
         }
         if self.state in overlays:
-            if self.state is GameState.GAME_OVER:
-                self._overlay(*overlays[self.state], dim=True, image_key="game_over_photo")
-            else:
-                self._overlay(*overlays[self.state], dim=True)
+            self._overlay(*overlays[self.state], dim=True)
         self.hud.render_resize_buttons(self.screen)
 
-    def _overlay(self, title: str, subtitle: str, dim: bool = False, image_key: str | None = None):
+    def _overlay(self, title: str, subtitle: str, dim: bool = False):
         if dim:
             shade = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SRCALPHA)
             shade.fill((0, 0, 0, 175))
@@ -241,16 +244,6 @@ class BombermanGame:
 
         title_y = SCREEN_HEIGHT // 2 - 15
         subtitle_y = SCREEN_HEIGHT // 2 + 38
-        if image_key:
-            image = self.assets.load(image_key)
-            max_size = (216, 288)
-            scale = min(max_size[0] / image.get_width(), max_size[1] / image.get_height())
-            image_size = (round(image.get_width() * scale), round(image.get_height() * scale))
-            image = pygame.transform.smoothscale(image, image_size)
-            self.screen.blit(image, image.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 - 80)))
-            title_y = SCREEN_HEIGHT // 2 + 150
-            subtitle_y = SCREEN_HEIGHT // 2 + 195
-
         title_image = self.title_font.render(title, True, COLORS["accent"])
         sub_image = self.font.render(subtitle, True, COLORS["text"])
         self.screen.blit(title_image, title_image.get_rect(center=(SCREEN_WIDTH // 2, title_y)))

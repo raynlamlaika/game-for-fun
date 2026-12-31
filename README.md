@@ -57,7 +57,9 @@ Enemies get faster as levels increase.
 
 ## Screenshots and level structure
 
-The game opens at the main menu. Press Enter or Space to start a run.
+The main menu and game-over screen use the `cover_start.png` and
+`cover_game_over.png` artwork shown below. Press Enter or Space at the start
+cover to begin a run.
 
 ![Bomberman main menu](docs/screenshots/main-menu.png)
 
