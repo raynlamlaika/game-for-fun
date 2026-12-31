@@ -79,9 +79,17 @@ Press Escape during play to pause. Clearing the last enemy opens the level
 complete screen; press Enter or Space to continue. Losing all lives opens the
 game over screen.
 
-| Paused | Level cleared | Game over |
-| --- | --- | --- |
-| ![Pause screen](docs/screenshots/pause-screen.png) | ![Level cleared screen](docs/screenshots/level-cleared.png) | ![Game over screen](docs/screenshots/game-over.png) |
+### Paused
+
+![Pause screen](docs/screenshots/pause-screen.png)
+
+### Level cleared
+
+![Level cleared screen](docs/screenshots/level-cleared.png)
+
+### Game over
+
+![Game over screen](docs/screenshots/game-over.png)
 
 ## Controls
 
